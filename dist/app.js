@@ -90,8 +90,8 @@
       zoomSnap: 0.2,
       zoomDelta: 0.5
     });
-    // Set mapbox_style and mapbox_token in data/map-config.json to match the EV and route maps.
-    // Until that exact style is provided, preserve the original neutral basemap.
+    // GitHub Actions injects the public token at deployment; keep it out of source.
+    // Use the published Canada_BuildOut_BaseMap style shared with Jeremy's other maps.
     const mapbox=typeof config.mapbox_style==="string" && typeof config.mapbox_token==="string" &&
       /^[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+$/.test(config.mapbox_style) && config.mapbox_token.startsWith("pk.");
     if (mapbox) {
@@ -138,13 +138,13 @@
       filter: feature => feature.properties.layer === "country",
       interactive: false,
       renderer: vectorRenderer,
-      style: {color:"#a3afa7",weight:1.2,fillColor:"#fafaf7",fillOpacity:.96}
+      style: {color:"#B8B8B8",weight:1.2,fillColor:"#fafaf7",fillOpacity:.96}
     }).addTo(map);
     boundaryProvinces = L.geoJSON(collection,{
       filter: feature => feature.properties.layer === "province",
       interactive: false,
       renderer: vectorRenderer,
-      style: {color:"#bfc7be",weight:.8,fillOpacity:0,opacity:.6}
+      style: {color:"#B5B5B5",weight:.8,fillOpacity:0,opacity:.6}
     }).addTo(map);
     cityLabels = L.layerGroup().addTo(map);
     const cities = [

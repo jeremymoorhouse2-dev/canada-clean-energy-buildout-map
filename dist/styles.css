@@ -1,4 +1,4 @@
-:root{--red:#bd3d2f;--ink:#252c2a;--muted:#515151;--line:#e5e5e5;--paper:#f7f7f5;--teal:#278b76;--gold:#c69332;--purple:#7a61ad}
+:root{--red:#D52B1E;--ink:#2B2B2B;--muted:#515151;--line:#e5e5e5;--paper:#f7f7f5;--teal:#278b76;--gold:#c69332;--purple:#7a61ad}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif;font-size:16px}
 button,input{font:inherit}

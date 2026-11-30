@@ -25,13 +25,17 @@ Open `http://localhost:8000`. This repository includes
 **Pages → Build and deployment → Source: GitHub Actions**. Each push to `main`
 then publishes only the contents of `dist/`.
 
-All JS, CSS, icons and reference
-GeoJSON are local files; community-level OSM raster tiles require network
-access. Configure `dist/data/map-config.json` with the existing Mapbox style ID
-and public Mapbox token from the EV/route map to use the same base cartography.
-Do not invent a new style; those details are pending. The existing Leaflet map
-supports rasterized Mapbox Studio styles; Mapbox Standard/Standard Satellite
-styles would require a Mapbox GL JS renderer instead.
+All JS, CSS, icons and reference GeoJSON are local files. The map uses the
+published `Canada_BuildOut_BaseMap` style by `jmoorhouse` via the Mapbox
+Styles Static Tiles API. The source configuration deliberately contains no
+token. Set a **repository Actions secret** named `MAPBOX_PUBLIC_TOKEN` containing
+a public `pk.` token; the deployment workflow inserts it into the published
+browser asset. The token is still visible to browsers, so restrict its allowed
+URLs to the intended hosts (including GitHub Pages); never use a secret `sk.`
+token. The existing Leaflet map supports
+rasterized Mapbox Studio styles; Mapbox Standard/Standard Satellite would
+require a Mapbox GL JS renderer. If the Mapbox request cannot load, the map
+falls back to a plain geographic boundary view.
 
 The site can also be embedded:
 
@@ -119,7 +123,8 @@ page, and an AI-use statement. The methodology describes intended sources:
 NRCan EnerGuide, NRCan CEUD, Government of Canada Budget 2026, CaGBC certified
 project database and the Passive House certified buildings map. Geographic
 coordinates from GeoNames (CC BY 4.0), boundaries from Natural Earth (public
-domain), OpenStreetMap tiles and bundled Leaflet 1.9.4 (BSD-2-Clause).
+domain), the project's Mapbox Studio map style (using OpenStreetMap
+attribution), and bundled Leaflet 1.9.4 (BSD-2-Clause).
 
 This source directory does not contain the property-level audit. Store that
 outside public hosting and version control.

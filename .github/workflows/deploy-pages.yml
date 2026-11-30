@@ -24,6 +24,10 @@ jobs:
           test -f dist/app.js
           test -f dist/data/fsa-events.geojson
           python3 -m json.tool dist/data/map-config.json >/dev/null
+      - name: Add public Mapbox token to published web assets
+        env:
+          MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
+        run: python3 scripts/inject_public_token.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
