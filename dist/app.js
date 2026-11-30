@@ -655,7 +655,9 @@
     bindUI();
     try {
       let config={};
-      const cfg=await fetch("./data/map-config.json");
+      // This tiny file carries the deployment-injected basemap setting. Avoid
+      // a stale GitHub Pages CDN copy after a new release; large FSA data stay cached.
+      const cfg=await fetch(`./data/map-config.json?load=${Date.now()}`,{cache:"no-store"});
       if (cfg.ok) config=await cfg.json();
       if (!initMap(config)) return;
       const [geoResponse,boundaryResponse,nationalResponse,featuredResponse] = await Promise.all([
