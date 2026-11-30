@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 250" role="img" aria-label="Featured building photo to be supplied">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d2e5dd"/><stop offset="1" stop-color="#f2f3ed"/></linearGradient>
+    <linearGradient id="building" x2="1" y2="1"><stop stop-color="#9eb6a9"/><stop offset="1" stop-color="#667d74"/></linearGradient>
+  </defs>
+  <rect width="520" height="250" fill="url(#sky)"/>
+  <path d="M0 189 83 157 162 181 261 134 359 173 442 142 520 165v85H0Z" fill="#b0cbb6"/>
+  <path d="M152 103 272 65 369 94 370 210H151Z" fill="url(#building)" stroke="#49665c" stroke-width="5"/>
+  <path d="M137 105 272 57 380 91" fill="none" stroke="#466559" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M184 123h43v43h-43zm74 0h43v43h-43zm72 0h18v43h-18zm-118 66h58v60h-58z" fill="#e5eee8" stroke="#4a6c60" stroke-width="4"/>
+  <path d="M0 217h520v33H0Z" fill="#d7ddd4"/>
+  <rect x="17" y="14" width="189" height="28" rx="3" fill="#fdfdf5" opacity=".94"/>
+  <text x="30" y="33" fill="#457160" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">PHOTO TO BE ADDED</text>
+</svg>

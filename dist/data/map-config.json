@@ -1,0 +1,11 @@
+{
+  "schema_version": "2.0-preview",
+  "fsa_data": "./data/fsa-events.geojson",
+  "boundaries": "./data/canada-boundaries.geojson",
+  "national_data": null,
+  "featured_sites": null,
+  "mapbox_style": null,
+  "mapbox_token": null,
+  "preview_only": true,
+  "note": "Current data include illustrative solar activity, no high-performance counts, and no separate national heat-pump series. The Mapbox style will match the EV and route maps once credentials and style ID are supplied."
+}

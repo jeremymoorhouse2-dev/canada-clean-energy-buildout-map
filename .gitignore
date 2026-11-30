@@ -1,0 +1,6 @@
+private_analysis/
+**/.DS_Store
+**/__pycache__/
+*.log
+*.png
+!dist/images/*.png

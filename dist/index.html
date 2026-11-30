@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta name="description" content="Watch Canada’s clean energy build-out grow, home by home, across thousands of postal areas from 2015 to 2025.">
+  <title>Canada’s Clean Energy Build-Out — Home by Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/leaflet.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="brand-lockup">
+      <span class="brand-symbol" aria-hidden="true"></span>
+      <span class="brand-name">CLEAN ENERGY<br>BUILD-OUT PROJECT</span>
+    </div>
+    <span class="header-meta">CANADA &nbsp; / &nbsp; 2015–2025 &nbsp; <span class="header-label">V2 DATA PREVIEW</span></span>
+  </header>
+
+  <main>
+    <section class="intro" id="intro">
+      <div>
+        <p class="eyebrow">THE BUILDINGS TRANSFORMATION &nbsp; / &nbsp; ANIMATED 2015–2025</p>
+        <h1>Canada’s Clean Energy Build-Out <em>Home by Home.</em></h1>
+        <p class="dek">An accumulating picture of homes built and upgraded, heat pumps installed and solar added. From cities to small communities, the change is happening all across Canada.</p>
+      </div>
+      <div class="intro-side"><span class="intro-rule"></span><span>2015–2025<br>ANIMATED MAP</span></div>
+    </section>
+
+    <section class="map-section" aria-label="Animated map of Canadian homes and energy technologies">
+      <div id="map" role="application" aria-label="Interactive map with postal-area home upgrade activity"></div>
+      <canvas id="symbols" aria-hidden="true"></canvas>
+      <div id="featuredOverlay" class="featured-overlay" aria-label="Featured buildings"></div>
+      <div id="mapInfoCard" class="map-info-card" role="dialog" aria-label="Map location details" hidden></div>
+
+      <div class="map-overlay-top">
+      <div class="counter-panel">
+          <div class="headline-counter">
+            <p class="counter-label">HOMES BUILT OR UPGRADED <span>2015–2025 &nbsp;·&nbsp; CURRENT DATA EXTRACT</span></p>
+            <div class="counter-number" id="counterHomes">0</div>
+            <div class="counter-breakdown" id="counterBreakdown">0 retrofits <span class="dotsep">·</span> 0 efficient new homes</div>
+          </div>
+          <div class="secondary-counters">
+            <div class="small-counter">
+              <img class="counter-icon counter-sprite" data-icon="2" alt="" aria-hidden="true">
+              <span class="counter-number-small" id="counterHeat">0</span>
+              <span class="counter-caption">Heat pumps installed</span>
+            </div>
+            <div class="small-counter solar-counter">
+              <img class="counter-icon counter-sprite" data-icon="3" alt="" aria-hidden="true">
+              <span class="counter-number-small" id="counterSolar">0</span>
+              <span class="counter-caption">Solar <span class="demo-badge">DEMO</span></span>
+            </div>
+            <div class="small-counter fsa-counter">
+              <img class="counter-icon counter-sprite" data-icon="4" alt="" aria-hidden="true">
+              <span class="counter-number-small" id="counterPerformance">—</span>
+              <span class="counter-caption">High-perf. homes <span class="demo-badge">PENDING</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="map-legend" id="legend" aria-label="Map layers">
+        <p class="legend-title">ON THE MAP <span>SHOW / HIDE</span></p>
+        <label class="legend-item"><input type="checkbox" id="showRetrofit" checked><img class="legend-sprite" data-icon="0" alt="">Home retrofit</label>
+        <label class="legend-item"><input type="checkbox" id="showNew" checked><img class="legend-sprite" data-icon="1" alt="">New efficient home</label>
+        <label class="legend-item"><input type="checkbox" id="showHeat" checked><img class="legend-sprite" data-icon="2" alt="">Heat pump</label>
+        <label class="legend-item"><input type="checkbox" id="showSolar" checked><img class="legend-sprite" data-icon="3" alt="">Rooftop solar <span class="demo-badge">DEMO</span></label>
+        <label class="legend-item"><input type="checkbox" id="showPerformance" checked><img class="legend-sprite" data-icon="4" alt="">High-perf. building <span class="demo-badge">PENDING</span></label>
+        <label class="legend-item"><input type="checkbox" id="showFeatures" checked><span class="legend-feature">✦</span>Featured buildings <span class="demo-badge">DEMO</span></label>
+      </div>
+
+      <div class="map-state" id="mapState"><span class="state-pulse"></span><span id="mapStateText">Loading postal areas…</span></div>
+      <button id="resetView" class="map-return" type="button" title="Return to national view">All Canada</button>
+
+      <div class="timeline-panel">
+        <div class="timeline-heading">
+          <div class="timeline-heading-left">
+            <span class="timeline-small">A DECADE OF CHANGE</span>
+            <span class="current-year" id="currentYear">2015</span>
+          </div>
+          <div class="timeline-heading-right"><span id="sceneLabel">Canada-wide build-out</span><span class="tour-indicator" id="tourIndicator">GUIDED TOUR</span></div>
+        </div>
+        <div class="timeline-controls">
+          <button class="play-button" id="playPause" type="button" aria-label="Pause animation"><span id="playIcon">Ⅱ</span><span id="playLabel">Pause</span></button>
+          <input aria-label="Year from 2015 to the end of 2025" id="yearSlider" type="range" min="2015" max="2026" step="0.001" value="2015">
+          <button class="icon-button" id="restart" type="button" title="Replay from 2015" aria-label="Replay animation">↺</button>
+        </div>
+        <div class="timeline-years"><span>2015</span><span>2017</span><span>2019</span><span>2021</span><span>2023</span><span>2025</span></div>
+      </div>
+    </section>
+
+    <section class="info-strip" id="infoStrip">
+      <div class="info-copy about-card">
+        <p class="eyebrow">ABOUT THIS MAP</p>
+        <h2>Canada’s transformation, one postal area at a time.</h2>
+        <p>This map shows the growth of energy-efficient homes, building retrofits, heat pumps, rooftop solar and high-performance buildings across Canada between 2015 and 2025. Activity is grouped by Forward Sortation Area (FSA), the first three characters of a postal code.</p>
+        <p>Qualifying new homes are at least 20% more energy-efficient than a comparable 2015 baseline. Retrofitted homes achieve a cumulative 20% efficiency improvement or replace fossil heating with a heat pump. A triplex counts as three <em>homes</em>, not one building. Apartment-building retrofits and new apartment construction are not yet captured in these EnerGuide estimates.</p>
+        <p class="data-caveat"><strong>V2 preview data:</strong> This version still uses the existing EnerGuide FSA extract. Its national heat-pump counter reflects only the mapped EnerGuide subset until separate national installation totals arrive. Rooftop solar values and featured buildings are demonstration placeholders. High-performance building records and photographs are pending. The map will be updated when the new analysis files are supplied.</p>
+        <div class="about-links"><a href="./methodology.html">Detailed methodology &amp; sources ↗</a><a href="./ai-statement.html">AI use statement ↗</a></div>
+      </div>
+      <div class="info-actions">
+        <a class="download-link" href="./data/fsa-events.geojson" download="canada-buildings-fsa-2015-2025.geojson"><span>Download FSA map data</span><span>↧</span></a>
+        <button class="download-link secondary-link" id="copyEmbed" type="button"><span>Copy embed code</span><span>▣</span></button>
+        <p>Download the current FSA-by-year GeoJSON or copy an iframe to embed the animation. This static format can later be hosted on GitHub Pages. No property-level identifiers are published.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="footer">
+    <span>THE CLEAN ENERGY BUILD-OUT PROJECT &nbsp; · &nbsp; V2 PREVIEW</span>
+    <span>Postal-area locations: <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames (CC BY 4.0)</a>. Map tiles: OpenStreetMap.</span>
+  </footer>
+</body>
+</html>
