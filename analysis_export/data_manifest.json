@@ -1,0 +1,66 @@
+{
+  "schema_version": "2.0",
+  "data_version": "CEBO-2026-11-30-v06",
+  "date_generated": "2026-11-30",
+  "years": {
+    "first": 2015,
+    "last": 2025
+  },
+  "counting_unit": "unique dwelling units for homes (EnerGuide property minimum used when units unknown); installations/equipment or buildings for other categories",
+  "fsa_definition": "First three Canadian postal-code characters",
+  "qualifying_home_definition": "EnerGuide retrofit cumulative >=20% modelled energy decline from first valid pre to latest post, OR observed heat-pump addition with fossil primary furnace fuel becoming electricity; EnerGuide as-built >=20% below 2015 NBC-aligned regulated-energy reference; reviewed residential units in LEED Gold/Platinum, operating ZCB Performance, or Passive House Canada completed/certified projects",
+  "map_heat_pumps": "First EnerGuide HOUSEID with an observed heat-pump-added episode; subset with available FSA; each is an assessed property event, not necessarily one physical heat pump",
+  "counter_heat_pumps": "Change in NRCan installed stock from 2015 through 2023, then HRAI/Budget proxy additions for 2024 and 2025; 2015 entry 0 denotes baseline, not measured installations",
+  "map_and_counter_solar": "First EnerGuide HOUSEID with PV_ADDED=yes; all source IDs in counter and only mapped FSAs geographically; incomplete residential market coverage",
+  "counting_note": "Categories overlap. Exact cross-registry name+FSA duplicates removed from unique homes; unmatched possible EnerGuide/certified overlaps cannot be verified. Unique headline is an estimate, not proven census-level deduplication. No GHG/energy savings inferred for certified buildings.",
+  "fsa_quality_note": "CAGBC Verified vs Estimated/User-entered; Passive House FSAs derived from registry map coordinates and 2021 Census FSA polygon, treated as inferred",
+  "ghg_method": "v0.4 2025 electricity factors preserved for retrofits. v0.5 2015-code energy reference lacks fuel mix; new-build GHG not estimated. 2025 annual stock, not 2015\u20132025 cumulative.",
+  "annual_stock_reference": {
+    "energuide_qualifying_properties": 457913,
+    "retrofit_qualifying_properties": 396966,
+    "new_build_qualifying_properties": 60947,
+    "annual_energy_saved_pj": 22.38929,
+    "annual_retrofit_ghg_saved_mt": 1.11054,
+    "new_build_ghg_saved_mt": null
+  },
+  "heat_pump_national_2015_baseline": 405000,
+  "heat_pump_national_2025_increment": 1461000,
+  "sources": [
+    {
+      "organization": "Natural Resources Canada",
+      "dataset": "EnerGuide evaluation dataset, V03 audited pre/post and as-built, 2015\u20132025",
+      "coverage": "EnerGuide assessments only",
+      "url": "https://open.canada.ca/data/en/dataset/0a7619fd-2ffe-44b5-9027-3dfcec0866fd"
+    },
+    {
+      "organization": "Natural Resources Canada",
+      "dataset": "HOT2000 2015 NBC-aligned reference proxies, V05 model 20 Nov 2026",
+      "coverage": "Modelled benchmark; proxy classification uncertainty",
+      "url": "https://open.canada.ca/data/en/dataset/4672733b-bbb6-4299-a57f-f19ab475ac11"
+    },
+    {
+      "organization": "Canada Green Building Council",
+      "dataset": "Project Database certified 2015\u20132025; reviewed Master 30 Nov 2026",
+      "coverage": "LEED Gold/Platinum and operating Zero Carbon Performance; Design-only without construction evidence excluded",
+      "url": "https://www.cagbc.org/resources/project-database/"
+    },
+    {
+      "organization": "Passive House Canada",
+      "dataset": "Completed/certified public project map; final 2015\u20132025 review",
+      "coverage": "153 included projects; unit estimates flagged by confidence",
+      "url": "https://projects.passivehousecanada.com/"
+    },
+    {
+      "organization": "Natural Resources Canada",
+      "dataset": "Comprehensive Energy Use Database, space heating by system type, 2015\u20132023",
+      "coverage": "Canada installed-stock differences; 2015 is baseline",
+      "url": "https://oee.nrcan.gc.ca/corporate/statistics/neud/dpa/menus/trends/comprehensive/trends_res_on.cfm"
+    },
+    {
+      "organization": "Heating, Refrigeration and Air Conditioning Institute of Canada / Government of Canada",
+      "dataset": "2024 and 2025 heat-pump market proxy additions as supplied by Jeremy",
+      "coverage": "Provisional national annual proxy; market flow not the same as stock change",
+      "url": "https://www.hrai.ca/uploads/userfiles/files/HVAC%20Statistics%20Report%204th%20Quarter%202024.pdf"
+    }
+  ]
+}

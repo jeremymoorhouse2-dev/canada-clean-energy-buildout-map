@@ -1,18 +1,23 @@
 # Canada's Clean Energy Build-Out — Home by Home (V2)
 
-Private working preview of an interactive, animated FSA-level Canada map for
+Public interactive, animated FSA-level Canada map for
 2015–2025. It is a static website, requiring no application server or backend.
 The **original V1 project is separate and unchanged**.
 
-## Preview status
+## Data status (30 November 2026)
 
-V2 currently uses the previous EnerGuide FSA extract: 441,362 mapped qualifying
-home records across 1,564 FSAs. The rooftop-solar series is **synthetic demo
-data**, high-performance building records are not yet available, and the current
-heat-pump counter uses only EnerGuide-mapped records (not the final national
-installation series). NL and Yukon are missing from the old extract because of
-province/territory code normalization problems; they must be restored in the
-updated analysis. Do **not** use V2 preview figures as final national totals.
+The map uses the CEBO v0.6 handoff. National cumulative 2015–2025 counts are
+473,667 unique qualifying homes, 54,478 EnerGuide rooftop-solar installations,
+2,360 qualifying high-performance residential units and an *indicative*
+1,461,000 national heat-pump additions since the 2015 stock baseline. The heat
+pump series mixes installed-stock changes with provisional 2024/25 market
+proxies. Featured building markers remain **demonstration placeholders**.
+The map locates 1,630 of 1,680 source FSAs using GeoNames and Statistics Canada
+reference points; 50 currently unlocatable FSAs have 427 qualifying-home
+activities retained in the national counter but not the geographical display.
+An additional 247 qualifying homes lack an FSA. This covers over 99.8% of the
+national qualifying-home count geographically. Review `analysis_export/qa_report.md`
+and the methodology before citing results as final audited figures.
 
 ## Run locally or put on GitHub Pages
 
@@ -61,7 +66,7 @@ analysis_export/
   data_manifest.json
   qa_report.md
 map_assets/
-  fsa_reference.geojson     # optional for existing FSAs; REQUIRED for new coordinates
+  fsa_reference.geojson     # verified reference points, including NL and Yukon
   featured_sites.csv        # optional curated sites; photos and URLs
   featured_photos/          # optional permitted photographs
 private_analysis/
@@ -73,11 +78,13 @@ The complete approved CSV schema is in the separate handoff specification
 into `analysis_export/`, run:
 
 ```bash
-python3 scripts/build_v2_data.py
+python3 scripts/build_v2_data.py --allow-unlocated
 ```
 
-This validates row grain, years and nonnegative integer counts; it refuses to
-silently drop FSAs without coordinates. It writes only aggregated browser assets
+This validates row grain, years and nonnegative integer counts. By default it
+refuses to omit any source FSA; the explicit `--allow-unlocated` option reports
+the excluded geographic points in GeoJSON metadata and keeps their activity
+in the national counter. It writes only aggregated browser assets
 into `dist/data/`:
 
 - `fsa-events.geojson`: FSA points with 11 annual arrays, five map categories
@@ -100,14 +107,27 @@ counts **buildings**, while the separate high-performance counter counts
 
 Before publication, inspect `analysis_export/qa_report.md` and compare mapped
 FSA totals against the national source, including missing FSAs and NL/Yukon.
+To rebuild the reference coordinates, `scripts/build_fsa_reference.py` merges
+the prior map coordinates, [GeoNames Canada's CA.zip](https://download.geonames.org/export/zip/CA.zip),
+and point-on-surface locations derived from Statistics Canada's
+[2021 Census FSA cartographic boundary file](https://www150.statcan.gc.ca/n1/en/catalogue/92-179-X2021001).
+The large source shapefile is not committed. New or discontinued FSAs can be
+verified and added to `map_assets/fsa_reference.geojson` in subsequent releases.
 
 ## Interaction and performance
 
-- 42-second automatic guided tour: national → urban British Columbia → rural
+- 32-second automatic guided tour: national → urban British Columbia → rural
   Alberta → Québec → Atlantic Canada → national, including southern Yukon.
 - Five categories with matching map and legend symbols, growing around each
   FSA centre dot; toggle individual layers or click for cumulative FSA values.
 - One short, soft-green activity glow per FSA per active year, not per dwelling.
+- The timeline is fully scrubbable by mouse, touch and keyboard. Scrubbing
+  pauses playback, disables automatic camera moves and updates icons and all
+  national counters at the selected time.
+- A pale outside-Canada mask reduces visual emphasis on the United States.
+  The current Mapbox Static Tiles raster style still contains road shields;
+  hiding specific highway label layers requires a separately published
+  building-map variant of the style in Mapbox Studio.
 - Symbols are cached Canvas sprites drawn at ~30 fps; there are no per-home
   DOM elements or persistent pulsing ring objects. Numbers refresh on a separate
   lower-frequency budget to keep the animation responsive.
@@ -118,11 +138,11 @@ FSA totals against the national source, including missing FSAs and NL/Yukon.
 
 ## Sources and disclosure
 
-The working map includes an “About this map” box, a more detailed methodology
-page, and an AI-use statement. The methodology describes intended sources:
+The map includes an “About this map” box, a more detailed methodology
+page, and an AI-use statement. The methodology describes the current sources:
 NRCan EnerGuide, NRCan CEUD, Government of Canada Budget 2026, CaGBC certified
 project database and the Passive House certified buildings map. Geographic
-coordinates from GeoNames (CC BY 4.0), boundaries from Natural Earth (public
+coordinates from GeoNames (CC BY 4.0) and Statistics Canada (2021), boundaries from Natural Earth (public
 domain), the project's Mapbox Studio map style (using OpenStreetMap
 attribution), and bundled Leaflet 1.9.4 (BSD-2-Clause).
 

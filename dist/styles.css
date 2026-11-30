@@ -78,7 +78,9 @@ h1 em{color:var(--red);font-style:normal}
 .timeline-controls{display:flex;align-items:center;gap:21px}
 .play-button{border:none;border-radius:3px;background:var(--red);color:#fff;font-size:13px;font-weight:750;padding:11px 15px;min-width:105px;display:flex;justify-content:center;align-items:center;gap:11px}
 #playIcon{font-size:16px;font-weight:800}
-#yearSlider{width:100%;height:5px;accent-color:var(--red);cursor:pointer;flex:1}
+#yearSlider{width:100%;height:7px;accent-color:var(--red);cursor:ew-resize;flex:1;touch-action:pan-x;border-radius:999px;appearance:none;-webkit-appearance:none;background:#d4d6d0}
+#yearSlider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:19px;height:19px;border-radius:50%;background:var(--red);border:3px solid white;box-shadow:0 0 0 1px #ae332a,0 2px 6px #0003}
+#yearSlider::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--red);border:3px solid white;box-shadow:0 0 0 1px #ae332a,0 2px 6px #0003}
 .icon-button{font-size:25px;font-weight:500;border:1px solid #deded8;background:white;width:41px;height:40px;line-height:1;border-radius:3px;color:#555}
 .timeline-years{display:flex;justify-content:space-between;color:#aaa;font-weight:700;font-size:10px;letter-spacing:.04em;margin:7px 62px 0 123px}
 .info-strip{max-width:1600px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,350px);gap:clamp(30px,7vw,130px);padding:34px clamp(20px,5vw,76px) 50px}

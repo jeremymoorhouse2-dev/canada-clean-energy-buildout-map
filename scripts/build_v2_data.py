@@ -172,6 +172,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--analysis-dir", type=Path, default=root / "analysis_export")
     parser.add_argument("--reference", type=Path, default=root / "map_assets" / "fsa_reference.geojson")
+    parser.add_argument("--allow-unlocated", action="store_true",
+                        help="Keep source FSA totals national but omit FSAs without verified coordinates")
     args = parser.parse_args()
     analysis = args.analysis_dir
     manifest_path = analysis / "data_manifest.json"
@@ -184,7 +186,25 @@ def main() -> None:
     reference = load_fsa_reference(reference_path)
     fsa_rows = read_rows(analysis / "fsa_annual.csv", FSA_REQUIRED)
     national_rows = read_rows(analysis / "national_annual.csv", set(NATIONAL_FIELDS) | {"year"})
-    geojson, map_totals = build_fsa(fsa_rows, reference, manifest)
+    source_fsas = {row["fsa"].strip().upper() for row in fsa_rows}
+    unlocated = sorted(source_fsas - set(reference))
+    if unlocated and not args.allow_unlocated:
+        raise ValueError(
+            f"{len(unlocated)} source FSAs lack reliable coordinates; add them to "
+            "map_assets/fsa_reference.geojson or explicitly pass --allow-unlocated. "
+            f"Examples: {', '.join(unlocated[:12])}"
+        )
+    mapped_rows = [row for row in fsa_rows if row["fsa"].strip().upper() in reference]
+    excluded_homes = sum(int(row["unique_qualifying_homes"]) for row in fsa_rows
+                         if row["fsa"].strip().upper() not in reference)
+    geojson, map_totals = build_fsa(mapped_rows, reference, manifest)
+    geojson["metadata"].update({
+        "source_fsa_count": len(source_fsas),
+        "unlocated_fsa_count": len(unlocated),
+        "unlocated_fsa_codes": unlocated,
+        "unlocated_unique_qualifying_homes": excluded_homes,
+        "coordinate_sources": "GeoNames Canada and 2021 Statistics Canada Census FSA",
+    })
     national = build_national(national_rows, map_totals)
     data_dir = root / "dist" / "data"
     output_json(data_dir / "fsa-events.geojson", geojson)
@@ -192,15 +212,21 @@ def main() -> None:
     config_path = data_dir / "map-config.json"
     config = json.loads(config_path.read_text(encoding="utf-8"))
     config.update({"schema_version": "2.0", "fsa_data": "./data/fsa-events.geojson",
-                   "national_data": "./data/national-annual.json", "preview_only": False,
-                   "note": "Annual totals from analysis_export; consult detailed methodology."})
+                   "national_data": "./data/national-annual.json",
+                   "data_version": manifest.get("data_version", "unversioned"),
+                   "preview_only": False,
+                   "note": "Annual totals from CEBO v06 analysis_export; national counters retain "
+                           "source FSAs without verified map positions. See detailed methodology."})
     featured = build_featured(root / "map_assets" / "featured_sites.csv")
     if featured:
         output_json(data_dir / "featured-sites.json", {"sites": featured})
         config["featured_sites"] = "./data/featured-sites.json"
     output_json(config_path, config)
     print(f"Built {len(geojson['features']):,} FSAs, {len(national['rows'])} national years and {len(featured)} featured sites")
-    print("Review analysis_export/qa_report.md before publication. Existing site remains private.")
+    if unlocated:
+        print(f"Spatial QA: {len(unlocated)} unlocated FSA codes containing "
+              f"{excluded_homes:,} unique qualifying home activities; included in national counters")
+    print("Review analysis_export/qa_report.md and map metadata before publication.")
 
 
 if __name__ == "__main__":

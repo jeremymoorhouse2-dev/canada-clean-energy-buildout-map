@@ -5,7 +5,7 @@
   // 2026.0 is the end-of-2025 boundary, so final totals are exact.
   const LAST_T = 2026;
   const YEARS_SPAN = LAST_T - BASE_YEAR;
-  const DURATION_S = 42;
+  const DURATION_S = 32;
   const COLOURS = ["#bd3d2f", "#35434d", "#278b76", "#c69332", "#7a61ad"];
   const CATEGORY_COUNT = COLOURS.length;
   // The final view deliberately includes southern Yukon and the Atlantic coast.
@@ -54,6 +54,7 @@
   let tileLayer;
   let boundaryCountry;
   let boundaryProvinces;
+  let outsideCanadaMask;
   let cityLabels;
   let lastFrame = 0;
   let pendingRender = false;
@@ -146,6 +147,19 @@
       renderer: vectorRenderer,
       style: {color:"#B5B5B5",weight:.8,fillOpacity:0,opacity:.6}
     }).addTo(map);
+    // The Mapbox tiles are raster images, so shade other countries with an
+    // inverse Canada polygon. This matches the pale country mask on the EV map
+    // without requiring a separate basemap or thousands of DOM elements.
+    const countryFeature = collection.features.find(feature => feature.properties.layer === "country");
+    if (countryFeature?.geometry?.type === "MultiPolygon") {
+      const world = [[-180,-85],[180,-85],[180,85],[-180,85],[-180,-85]];
+      const canadaRings = countryFeature.geometry.coordinates.map(polygon => polygon[0]);
+      outsideCanadaMask = L.geoJSON({type:"Feature",geometry:{type:"Polygon",coordinates:[world,...canadaRings]}}, {
+        interactive:false,
+        renderer:vectorRenderer,
+        style:{stroke:false,fillColor:"#ffffff",fillOpacity:.58,fillRule:"evenodd"}
+      }).addTo(map);
+    }
     cityLabels = L.layerGroup().addTo(map);
     const cities = [
       [49.27,-123.12,"VANCOUVER"],[51.05,-114.07,"CALGARY"],[53.55,-113.49,"EDMONTON"],
@@ -228,7 +242,7 @@
     for (let y = 0; y < 11; y++) {
       cumulativeNation.push(annualNation[y].map((v, i) => v + cumulativeNation[y][i]));
     }
-    $("mapStateText").textContent = `${number(data.length)} postal areas in current extract`;
+    $("mapStateText").textContent = `${number(data.length)} postal areas mapped`;
     document.querySelector(".map-state .state-pulse").style.background = "#287f7a";
     addFeaturedPins();
     updateUI(true);
@@ -305,6 +319,7 @@
     $("counterPerformance").textContent = hasNationalPerformance ? number(total[4]) : "—";
     $("currentYear").textContent = String(Math.min(2025, Math.floor(time)));
     $("yearSlider").value = String(time);
+    $("yearSlider").title = `Drag to explore activity through ${Math.min(2025,Math.floor(time))}`;
     $("yearSlider").style.background = `linear-gradient(to right,#278b76 ${(time - BASE_YEAR) / YEARS_SPAN * 100}%,#d4d6d0 0)`;
     $("tourIndicator").textContent = guidedTour ? "GUIDED TOUR" : "FREE EXPLORE";
   }
@@ -619,10 +634,13 @@
       startPlayback();
     });
     $("yearSlider").addEventListener("input", e => {
+      // Capture the user's chosen position BEFORE stopPlayback updates the UI.
+      // Otherwise the current animation frame overwrites the dragged value.
+      const selectedTime = Number(e.currentTarget.value);
       stopPlayback();
       guidedTour = false;
       $("sceneLabel").textContent = "Explore any year and place";
-      setTime(Number(e.target.value));
+      setTime(selectedTime);
     });
     $("resetView").addEventListener("click", () => {
       guidedTour = false;
@@ -660,11 +678,14 @@
       const cfg=await fetch(`./data/map-config.json?load=${Date.now()}`,{cache:"no-store"});
       if (cfg.ok) config=await cfg.json();
       if (!initMap(config)) return;
+      // Distinct data releases get distinct URLs for efficient immutable caching.
+      const versioned = path => config.data_version ?
+        `${path}${path.includes("?") ? "&" : "?"}v=${encodeURIComponent(config.data_version)}` : path;
       const [geoResponse,boundaryResponse,nationalResponse,featuredResponse] = await Promise.all([
-        fetch(config.fsa_data || "./data/fsa-events.geojson"),
+        fetch(versioned(config.fsa_data || "./data/fsa-events.geojson")),
         fetch(config.boundaries || "./data/canada-boundaries.geojson"),
-        config.national_data ? fetch(config.national_data) : Promise.resolve(null),
-        config.featured_sites ? fetch(config.featured_sites) : Promise.resolve(null)
+        config.national_data ? fetch(versioned(config.national_data)) : Promise.resolve(null),
+        config.featured_sites ? fetch(versioned(config.featured_sites)) : Promise.resolve(null)
       ]);
       if (!geoResponse.ok) throw new Error(`Data HTTP ${geoResponse.status}`);
       if (!boundaryResponse.ok) throw new Error(`Boundaries HTTP ${boundaryResponse.status}`);

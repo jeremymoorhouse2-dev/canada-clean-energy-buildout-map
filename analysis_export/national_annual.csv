@@ -1,0 +1,12 @@
+year,unique_qualifying_homes,retrofit_homes,new_efficient_homes,high_performance_residential_units,high_performance_buildings,heat_pumps_installed_national,rooftop_solar_installations_energuide,heat_pump_national_data_status
+2015,15925,15292,581,52,175,0,0,provisional
+2016,25017,23836,1004,177,113,73000,0,estimated
+2017,32614,30045,2479,90,144,62000,0,estimated
+2018,27792,23851,3737,204,131,77000,0,estimated
+2019,26932,21618,5032,282,134,81000,0,estimated
+2020,21710,15939,5669,102,142,57000,3,estimated
+2021,24915,18191,6450,274,232,60000,779,estimated
+2022,50559,43394,6971,194,160,252000,6379,estimated
+2023,108574,99804,8333,437,207,268000,13363,estimated
+2024,96940,86930,9686,324,185,270000,20470,provisional
+2025,42689,31460,11005,224,190,261000,13484,provisional

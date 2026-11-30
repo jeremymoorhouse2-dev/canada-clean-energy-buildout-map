@@ -24,6 +24,8 @@ jobs:
           test -f dist/app.js
           test -f dist/data/fsa-events.geojson
           python3 -m json.tool dist/data/map-config.json >/dev/null
+      - name: Reconcile mapped and national analysis data
+        run: python3 scripts/validate_map.py
       - name: Add public Mapbox token to published web assets
         env:
           MAPBOX_PUBLIC_TOKEN: ${{ secrets.MAPBOX_PUBLIC_TOKEN }}
