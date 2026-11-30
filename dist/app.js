@@ -29,6 +29,9 @@
   const $ = (id) => document.getElementById(id);
   const number = (n) => Math.round(n).toLocaleString("en-CA");
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+  // Internally 2015.0 is the beginning of 2015 and 2016.0 is the end of it.
+  // The reader-facing slider instead uses complete calendar years 2015–2025.
+  const shownYear = t => Math.min(2025, Math.max(2015, Math.ceil(t - 1)));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isEmbed = new URLSearchParams(location.search).get("embed") === "1";
   if (isEmbed) document.body.classList.add("embed");
@@ -317,10 +320,11 @@
     $("counterHeat").textContent = number(total[2]);
     $("counterSolar").textContent = number(total[3]);
     $("counterPerformance").textContent = hasNationalPerformance ? number(total[4]) : "—";
-    $("currentYear").textContent = String(Math.min(2025, Math.floor(time)));
-    $("yearSlider").value = String(time);
-    $("yearSlider").title = `Drag to explore activity through ${Math.min(2025,Math.floor(time))}`;
-    $("yearSlider").style.background = `linear-gradient(to right,#278b76 ${(time - BASE_YEAR) / YEARS_SPAN * 100}%,#d4d6d0 0)`;
+    $("currentYear").textContent = String(shownYear(time));
+    const sliderYear = clamp(time - 1, 2015, 2025);
+    $("yearSlider").value = String(sliderYear);
+    $("yearSlider").title = `Drag to explore activity through ${shownYear(time)}`;
+    $("yearSlider").style.background = `linear-gradient(to right,#278b76 ${(sliderYear - 2015) / 10 * 100}%,#d4d6d0 0)`;
     $("tourIndicator").textContent = guidedTour ? "GUIDED TOUR" : "FREE EXPLORE";
   }
 
@@ -617,7 +621,7 @@
     const value = cumulativeAt(candidate.prefix,candidate.yearData,time).values;
     const labels=["Retrofitted homes","New efficient homes","Heat pumps added",hasRealSolarData?"Rooftop solar installations":"Solar · DEMO","High-performance buildings"];
     const rows=value.map((n,i)=>n>=.5 ? `<div class="card-row"><span>${labels[i]}</span><strong>${number(n)}</strong></div>` : "").join("");
-    const html=`<h3>${escapeHtml(candidate.fsa)} · ${escapeHtml(candidate.name)}</h3><p class="card-subtitle">${escapeHtml(candidate.province)} · Through ${Math.min(2025,Math.floor(time))}</p>${rows || '<p>No recorded additions yet.</p>'}`;
+    const html=`<h3>${escapeHtml(candidate.fsa)} · ${escapeHtml(candidate.name)}</h3><p class="card-subtitle">${escapeHtml(candidate.province)} · Through ${shownYear(time)}</p>${rows || '<p>No recorded additions yet.</p>'}`;
     showCard(html,click);
   }
 
@@ -636,7 +640,7 @@
     $("yearSlider").addEventListener("input", e => {
       // Capture the user's chosen position BEFORE stopPlayback updates the UI.
       // Otherwise the current animation frame overwrites the dragged value.
-      const selectedTime = Number(e.currentTarget.value);
+      const selectedTime = Number(e.currentTarget.value) + 1;
       stopPlayback();
       guidedTour = false;
       $("sceneLabel").textContent = "Explore any year and place";
