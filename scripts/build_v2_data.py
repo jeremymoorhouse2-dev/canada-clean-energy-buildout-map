@@ -215,7 +215,7 @@ def main() -> None:
                    "national_data": "./data/national-annual.json",
                    "data_version": manifest.get("data_version", "unversioned"),
                    "preview_only": False,
-                   "note": "Annual totals from CEBO v06 analysis_export; national counters retain "
+                   "note": "Annual totals from CEBO v07 analysis_export; national counters retain "
                            "source FSAs without verified map positions. See detailed methodology."})
     featured = build_featured(root / "map_assets" / "featured_sites.csv")
     if featured:
