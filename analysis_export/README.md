@@ -1,6 +1,5 @@
-These are the aggregated CEBO v0.6 analysis inputs dated 30 November 2026:
-`fsa_annual.csv`, `national_annual.csv`, `data_manifest.json` and `qa_report.md`.
-No private property IDs or addresses are included. Regenerate the browser assets
-with `python3 scripts/build_v2_data.py --allow-unlocated` from the project root.
-The QA report documents data limitations; the source FSA CSV also contains
-50 codes for which the current geographic reference has no reliable point.
+These are the committed, aggregate CEBO v0.6 source inputs, plus a reproducible and exact CEBO v0.7 update dated 9 December 2026. The GitHub Pages build first runs `python3 scripts/apply_v07.py`, which verifies the v0.6 baseline checksum and reconstructs all four uploaded v0.7 source files from `v07_fsa_delta.b64` and `v07_other.b64`. The rebuild is verified against SHA256 digests of the uploaded v0.7 handoff ZIP. It then runs `python3 scripts/build_v2_data.py --allow-unlocated` and `python3 scripts/validate_map.py` to publish aggregate browser data. This approach preserves the earlier v0.6 baseline without committing a duplicate, large CSV.
+
+V0.7 national 2015–2025 totals: 473,747 unique qualifying homes; 410,360 retrofits; 61,027 efficient new homes; 2,360 eligible high-performance residential units; 54,478 EnerGuide PV installations; 1,461,000 indicative national heat-pump additions. Updated 2025 annual stock savings: 22.4507 PJ/year energy, 1.2024 Mt CO₂e/year of operational GHG (new-build GHG coverage incomplete). The new-build 2015 weighted reference and 2024–2025 heat-pump additions remain provisional, pending author review.
+
+No private property IDs or addresses are included. Fifty FSAs lack reliable point locations and remain excluded from the displayed map, but their activities are retained in the national totals.
