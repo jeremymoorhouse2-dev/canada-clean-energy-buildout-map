@@ -18,6 +18,10 @@ jobs:
     steps:
       - name: Check out map source
         uses: actions/checkout@v4
+      - name: Apply checksummed CEBO v07 research handoff
+        run: python3 scripts/apply_v07.py
+      - name: Generate current FSA and national browser data
+        run: python3 scripts/build_v2_data.py --allow-unlocated
       - name: Verify static map assets
         run: |
           test -f dist/index.html
