@@ -4,10 +4,10 @@ Public interactive, animated FSA-level Canada map for
 2015–2025. It is a static website, requiring no application server or backend.
 The **original V1 project is separate and unchanged**.
 
-## Data status (30 November 2026)
+## Data status (9 December 2026)
 
-The map uses the CEBO v0.6 handoff. National cumulative 2015–2025 counts are
-473,667 unique qualifying homes, 54,478 EnerGuide rooftop-solar installations,
+The public GitHub Pages build reconstructs and validates the CEBO v0.7 handoff from the previously committed v0.6 aggregate baseline plus the two compressed v0.7 patches. The source CSVs in the default branch remain v0.6 until the build runs; the generated and published map data are v0.7. National cumulative 2015–2025 counts are
+473,747 unique qualifying homes, 54,478 EnerGuide rooftop-solar installations,
 2,360 qualifying high-performance residential units and an *indicative*
 1,461,000 national heat-pump additions since the 2015 stock baseline. The heat
 pump series mixes installed-stock changes with provisional 2024/25 market
@@ -16,7 +16,7 @@ The map locates 1,630 of 1,680 source FSAs using GeoNames and Statistics Canada
 reference points; 50 currently unlocatable FSAs have 427 qualifying-home
 activities retained in the national counter but not the geographical display.
 An additional 247 qualifying homes lack an FSA. This covers over 99.8% of the
-national qualifying-home count geographically. Review `analysis_export/qa_report.md`
+national qualifying-home count geographically. Review the v0.7 QA report (reconstructed during the build; stored in `analysis_export/v07_other.b64`)
 and the methodology before citing results as final audited figures.
 
 ## Run locally or put on GitHub Pages
@@ -31,7 +31,7 @@ Open `http://localhost:8000`. This repository includes
 then publishes only the contents of `dist/`.
 
 All JS, CSS, icons and reference GeoJSON are local files. The map uses the
-published `Canada_BuildOut_BaseMap` style by `jmoorhouse` via the Mapbox
+published `Tour_Map` style by `jmoorhouse` via the Mapbox
 Styles Static Tiles API. The source configuration deliberately contains no
 token. Set a **repository Actions secret** named `MAPBOX_PUBLIC_TOKEN` containing
 a public `pk.` token; the deployment workflow inserts it into the published
@@ -74,10 +74,10 @@ private_analysis/
 ```
 
 The complete approved CSV schema is in the separate handoff specification
-`canada_buildings_map_v2_data_contract.md`. After copying the validated exports
-into `analysis_export/`, run:
+`canada_buildings_map_v2_data_contract.md`. To reconstruct v0.7 from the committed v0.6 CSV and checksum-verified v0.7 patches, then produce the browser assets, run:
 
 ```bash
+python3 scripts/apply_v07.py
 python3 scripts/build_v2_data.py --allow-unlocated
 ```
 
